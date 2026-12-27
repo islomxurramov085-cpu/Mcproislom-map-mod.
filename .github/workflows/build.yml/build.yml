@@ -1,0 +1,27 @@
+name: Build Geode Mod
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Geode CLI
+        uses: geode-sdk/setup-geode@v1
+
+      - name: Build for Android
+        run: geode build --platform android
+        env:
+          GEODE_ANDROID_NDK: ${{ env.ANDROID_NDK_HOME }}
+
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: geode-mod-android
+          path: build/*.geode
